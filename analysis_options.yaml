@@ -1,0 +1,21 @@
+include: package:yumemi_lints/flutter/3.47/recommended.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - build/**
+    - android/**
+
+linter:
+  rules:
+    always_put_control_body_on_new_line: false
+    avoid_classes_with_only_static_members: false
+    diagnostic_describe_all_properties: false
+    lines_longer_than_80_chars: false
+    public_member_api_docs: false
+    # WorkManager の入口 (vm:entry-point) 経由の参照を検出できないため。
+    unreachable_from_main: false
+
+formatter:
+  page_width: 120

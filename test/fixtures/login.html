@@ -1,0 +1,561 @@
+<!-- Custom CSS -->
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="enひかりはNTT光コラボレーションモデル最安値水準の光インターネット接続サービス、プロバイダ料込みで最安級＆契約期間の縛りなし＆違約金なしでお気軽に光インターネットをご利用いただけます。enひかりはNTT東日本及びNTT西日本の光回線を使うので、最大10Gbpsの高速インターネットがご利用いただけます。">
+    <meta name="keywords" content="enひかり，えんひかり，縁ひかり，エンヒカリ，縁人ひかり,en光">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="https://enhikari.jp/denki/public/customer/img/header-logo.png">
+    <link rel="apple-touch-icon" href="https://enhikari.jp/denki/public/customer/img/header-logo.png">
+
+    <!-- CSRF Token -->
+    <title>ログイン | enひかり | 電気</title>
+    <meta name="csrf-token" content="TESTTOKEN">
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="https://enhikari.jp/denki/public/customer/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://enhikari.jp/denki/public/customer/vendor/font-awesome/css/font-awesome.min.css">
+
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="https://enhikari.jp/denki/public/customer/css/common.css">
+    <link rel="stylesheet" href="https://enhikari.jp/denki/public/customer/css/theme.css">
+    <link rel="stylesheet" href="https://enhikari.jp/denki/public/customer/css/theme-elements.css">
+    <link rel="stylesheet" href="https://enhikari.jp/denki/public/customer/css/theme-animate.css">
+
+    <!-- Skin CSS -->
+    <link rel="stylesheet" href="https://enhikari.jp/denki/public/customer/css/skins/default.css">
+    <link rel="stylesheet" href="https://enhikari.jp/denki/public/customer/css/style.css">
+    <link rel="stylesheet" href="https://enhikari.jp/denki/public/customer/css/drawer.css">
+
+    <!-- Custom CSS -->
+        <link rel="stylesheet" href="https://enhikari.jp/denki/public/customer/css/views/login.css">
+    <link rel="stylesheet" href="https://enhikari.jp/denki/public/admin/css/theme-admin-extension.css">
+
+   <!-- Vendor -->
+    <script src="https://enhikari.jp/denki/public/customer/vendor/jquery/jquery.min.js"></script>
+    <script src="https://enhikari.jp/denki/public/customer/vendor/bootstrap/js/bootstrap.min.js"></script>
+    <script src="https://enhikari.jp/denki/public/customer/js/common.js"></script>
+
+</head>
+
+<body>
+<div class="body">
+    <header class="drawer drawer--top drawer--navbarTopGutter">
+
+        <div style="display: inline;">
+            <h1 class="site-title pull-left">
+                <a href="https://enhikari.jp">enひかり</a>
+            </h1>
+
+            
+        </div>
+
+        <!-- pc menu -->
+        <nav class="site-navigation">
+            <ul>
+                            </ul>
+        </nav>
+
+    </header>
+
+    
+    
+    
+    <div role="main" class="main">
+
+        <div class="row" style="padding: 20px;">
+
+            <div class="text-center mb-md">
+                <img src="https://enhikari.jp/denki/public/customer/img/enhikaridenki.png" width="400"
+                    style="margin: 0 auto 10px; max-width: 100%;" /><br />
+                <p class="label-bold">ご利用明細確認</p>
+            </div>
+
+            <!-- login form -->
+            <div class="form-wrapper">
+
+                <form action="https://enhikari.jp/denki/index.php/login" method="post" class="input-form">
+                    <input type="hidden" name="_token" value="TESTTOKEN">
+
+                    
+                    <div class="row mb-lg">
+                        <div class="form-group">
+                            <div class="col-xs-12">
+                                <label class="label-bold">お客様ID</label>
+                                <div class="input-group input-group-icon">
+                                    <input type="text" name="login" id="login" class="form-control input-lg"
+                                        placeholder="お客様ID" required oninvalid="this.setCustomValidity('お客様IDを入力してください。')"
+                                        oninput="this.setCustomValidity('')">
+                                    <span class="input-group-addon">
+                                        <span class="icon icon-lg"><i class="fa fa-user"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-lg">
+                        <div class="form-group">
+                            <div class="col-xs-12">
+                                <label class="label-bold">パスワード</label>
+                                <div class="input-group input-group-icon">
+                                    <input type="password" name="password" id="password" class="form-control input-lg"
+                                        placeholder="パスワード" required oninvalid="this.setCustomValidity('パスワードを入力してください。')"
+                                        oninput="this.setCustomValidity('')">
+                                    <span class="input-group-addon">
+                                        <span class="icon icon-lg">
+                                            <i class="fa fa-lock"></i>
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-lg">
+                        <div class="col-sm-12 col-xs-12">
+                            <div class="checkbox-custom checkbox-default">
+                                <input id="RememberMe" name="rememberme" type="checkbox">
+                                <label for="RememberMe">パスワードを保存します。</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-lg">
+                        <div class="col-xs-12 text-center">
+                            <button type="submit" class="btn btn-yellow" style="width: 100%;">ログイン</button>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xs-12 text-center">
+                            <a style="color: #000000; text-decoration: underline !important;"
+                                href="https://enhikari.jp/denki/index.php/forgot">パスワードをお忘れの方はこちら</a>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- news -->
+            <div class="news-container">
+                <h2 class="header"><i class="fa fa-bell"></i>&nbsp;&nbsp;お知らせ</h2>
+
+                                    <div class="news-box">
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2026-12-14</p>
+                                <p class="content col-sm-7 col-xs-12">2026年11月のご利用明細をご確認いただける状態になりました。料金の算出は使用量の少数第一位を四捨五入し計算しております。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2026-11-19</p>
+                                <p class="content col-sm-7 col-xs-12">2026年10月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2026-10-12</p>
+                                <p class="content col-sm-7 col-xs-12">2026年9月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2026-09-14</p>
+                                <p class="content col-sm-7 col-xs-12">2026年8月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">電気･ガス料金負担軽減支援事業について</p>
+                                <p class="date col-sm-2 col-xs-5">2026-09-11</p>
+                                <p class="content col-sm-7 col-xs-12">国の政策により2026年8月分料金(8月検針分)は3.5円/kwh、2026年9月分料金(9月検針分)は4.5円/kwh、2026年10月分料金(10月検針分)は3.5円/kwhを差し引いた金額を表示いたします。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">【重要】電気料金改定のお知らせ</p>
+                                <p class="date col-sm-2 col-xs-5">2026-09-06</p>
+                                <p class="content col-sm-7 col-xs-12">2026年10月検針分より、電力量料金を改定いたします。改定内容の詳細につきましては、下記URLよりご確認ください。 お知らせURL：https://enhikari.jp/document/enhikaridenkikaitei20260904.pdf</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2026-08-18</p>
+                                <p class="content col-sm-7 col-xs-12">2026年7月のご利用明細をご確認いただける状態になりました。 計算方法の誤りにより過去2年間でご請求金額過多が発生されたお客様につきましては、料金調整項目が表示されております。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2026-07-13</p>
+                                <p class="content col-sm-7 col-xs-12">2026年6月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2026-06-15</p>
+                                <p class="content col-sm-7 col-xs-12">2026年5月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2026-05-13</p>
+                                <p class="content col-sm-7 col-xs-12">2026年4月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">再生可能エネルギー発電促進賦課金</p>
+                                <p class="date col-sm-2 col-xs-5">2026-05-13</p>
+                                <p class="content col-sm-7 col-xs-12">【2026年度】4.18円　2026年5月検針分から2027年4月検針分の電気料金まで適用されます。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2026-04-13</p>
+                                <p class="content col-sm-7 col-xs-12">2026年3月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2026-03-12</p>
+                                <p class="content col-sm-7 col-xs-12">2026年2月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細の項目が追加されました</p>
+                                <p class="date col-sm-2 col-xs-5">2026-03-12</p>
+                                <p class="content col-sm-7 col-xs-12">2026年2月分のご利用明細から政府支援による値引きの項目を新設したため、ご利用料金の項目は値引き前の金額となっております。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2026-02-13</p>
+                                <p class="content col-sm-7 col-xs-12">2026年1月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2026-01-13</p>
+                                <p class="content col-sm-7 col-xs-12">2025年12月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">電気･ガス料金負担軽減支援事業について</p>
+                                <p class="date col-sm-2 col-xs-5">2025-12-25</p>
+                                <p class="content col-sm-7 col-xs-12">国の政策により2026年2月分料金(2月検針分)は4.5円/kwh、2026年3月分料金(3月検針分)は4.5円/kwh、2026年4月分料金(4月検針分)は1.5円/kwhを差し引いた金額を表示いたします。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2025-12-12</p>
+                                <p class="content col-sm-7 col-xs-12">2025年11月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2025-11-13</p>
+                                <p class="content col-sm-7 col-xs-12">2025年10月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2025-10-13</p>
+                                <p class="content col-sm-7 col-xs-12">2025年9月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2025-09-15</p>
+                                <p class="content col-sm-7 col-xs-12">2025年8月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">電気･ガス料金負担軽減支援事業について</p>
+                                <p class="date col-sm-2 col-xs-5">2025-08-14</p>
+                                <p class="content col-sm-7 col-xs-12">国の政策により8月分料金(8月検針分)は2.0円/kwh、9月分料金(9月検針分)は2.4円/kwh、10月分料金(10月検針分)は2.0円/kwhを差し引いた金額を表示いたします。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2025-08-14</p>
+                                <p class="content col-sm-7 col-xs-12">2025年7月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2025-07-14</p>
+                                <p class="content col-sm-7 col-xs-12">2025年6月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2025-06-12</p>
+                                <p class="content col-sm-7 col-xs-12">2025年5月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">再生可能エネルギー発電促進賦課金</p>
+                                <p class="date col-sm-2 col-xs-5">2025-05-13</p>
+                                <p class="content col-sm-7 col-xs-12">【2025年度】3.98円　2025年5月検針分から2026年4月検針分の電気料金まで適用されます。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2025-05-13</p>
+                                <p class="content col-sm-7 col-xs-12">2025年4月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2025-04-09</p>
+                                <p class="content col-sm-7 col-xs-12">2025年3月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2025-03-11</p>
+                                <p class="content col-sm-7 col-xs-12">2025年2月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">電気･ガス料金負担軽減支援について</p>
+                                <p class="date col-sm-2 col-xs-5">2025-03-11</p>
+                                <p class="content col-sm-7 col-xs-12">国の政策により2月分料金(2月検針分)から3月分料金(3月検針分)まで2.5円/kwhを差し引いた金額を表示しております。4月分は1.3円/kwhの値引きとなります。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細更新のお知らせ</p>
+                                <p class="date col-sm-2 col-xs-5">2025-02-10</p>
+                                <p class="content col-sm-7 col-xs-12">2025年1月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細更新予定</p>
+                                <p class="date col-sm-2 col-xs-5">2025-01-14</p>
+                                <p class="content col-sm-7 col-xs-12">2024年12月のご利用明細は1月22日頃更新の予定です</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2024-12-10</p>
+                                <p class="content col-sm-7 col-xs-12">2024年11月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">電気･ガス価格激変緩和対策について</p>
+                                <p class="date col-sm-2 col-xs-5">2024-12-10</p>
+                                <p class="content col-sm-7 col-xs-12">国の政策により11月分料金（11月検針分）は2.5円/kwhを差し引いた金額を表示しております。12月分から通常料金となります。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2024-11-14</p>
+                                <p class="content col-sm-7 col-xs-12">2024年10月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2024-10-14</p>
+                                <p class="content col-sm-7 col-xs-12">2024年9月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">電気･ガス価格激変緩和対策について</p>
+                                <p class="date col-sm-2 col-xs-5">2024-10-14</p>
+                                <p class="content col-sm-7 col-xs-12">国の政策により9月分料金（9月検針分）から4円/kwhを差し引いた金額を表示しております</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2024-09-11</p>
+                                <p class="content col-sm-7 col-xs-12">2024年8月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2024-08-09</p>
+                                <p class="content col-sm-7 col-xs-12">2024年7月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2024-07-15</p>
+                                <p class="content col-sm-7 col-xs-12">2024年6月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2024-06-12</p>
+                                <p class="content col-sm-7 col-xs-12">2024年5月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">再生可能エネルギー発電促進賦課金</p>
+                                <p class="date col-sm-2 col-xs-5">2024-05-14</p>
+                                <p class="content col-sm-7 col-xs-12">【2024年度】3.49円　2024年5月検針分から2025年4月検針分の電気料金まで適用されます。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2024-05-13</p>
+                                <p class="content col-sm-7 col-xs-12">2024年4月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2024-04-12</p>
+                                <p class="content col-sm-7 col-xs-12">2024年3月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2024-03-15</p>
+                                <p class="content col-sm-7 col-xs-12">2024年2月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2024-02-16</p>
+                                <p class="content col-sm-7 col-xs-12">2024年1月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2024-01-12</p>
+                                <p class="content col-sm-7 col-xs-12">2023年12月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2023-12-12</p>
+                                <p class="content col-sm-7 col-xs-12">2023年11月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">電気･ガス価格激変緩和対策について</p>
+                                <p class="date col-sm-2 col-xs-5">2023-12-12</p>
+                                <p class="content col-sm-7 col-xs-12">国の政策により11月分料金（11月検針分）から3.5円/kwhを差し引いた金額を表示しております</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2023-11-13</p>
+                                <p class="content col-sm-7 col-xs-12">2023年10月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2023-10-13</p>
+                                <p class="content col-sm-7 col-xs-12">2023年9月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">再生可能エネルギー発電促進賦課金</p>
+                                <p class="date col-sm-2 col-xs-5">2023-09-14</p>
+                                <p class="content col-sm-7 col-xs-12">【2023年度】1.4円　2023年5月検針分から2024年4月検針分の電気料金まで適用されます。5月検針分から適用開始しております。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2023-09-13</p>
+                                <p class="content col-sm-7 col-xs-12">2023年8月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2023-08-16</p>
+                                <p class="content col-sm-7 col-xs-12">2023年7月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2023-07-13</p>
+                                <p class="content col-sm-7 col-xs-12">2023年6月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2023-06-16</p>
+                                <p class="content col-sm-7 col-xs-12">2023年5月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2023-05-12</p>
+                                <p class="content col-sm-7 col-xs-12">2023年4月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2023-04-13</p>
+                                <p class="content col-sm-7 col-xs-12">2023年3月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2023-03-14</p>
+                                <p class="content col-sm-7 col-xs-12">2023年2月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">電気･ガス価格激変緩和対策について</p>
+                                <p class="date col-sm-2 col-xs-5">2023-03-14</p>
+                                <p class="content col-sm-7 col-xs-12">国の政策により2月分料金（2月検針分）から7円/kwhを差し引いた金額を表示しております</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2023-02-14</p>
+                                <p class="content col-sm-7 col-xs-12">2023年1月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2023-01-12</p>
+                                <p class="content col-sm-7 col-xs-12">2022年12月のご利用明細をご確認いただける状態になりました。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2022-12-16</p>
+                                <p class="content col-sm-7 col-xs-12">2022年11月のご利用明細をご確認いただける状態になりました。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2022-11-10</p>
+                                <p class="content col-sm-7 col-xs-12">2022年10月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2022-10-17</p>
+                                <p class="content col-sm-7 col-xs-12">2022年9月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2022-10-16</p>
+                                <p class="content col-sm-7 col-xs-12">2022年8月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2022-08-15</p>
+                                <p class="content col-sm-7 col-xs-12">2022年7月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2022-07-13</p>
+                                <p class="content col-sm-7 col-xs-12">2022年6月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2022-06-14</p>
+                                <p class="content col-sm-7 col-xs-12">2022年5月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2022-05-18</p>
+                                <p class="content col-sm-7 col-xs-12">2022年4月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">再生可能エネルギー発電促進賦課金</p>
+                                <p class="date col-sm-2 col-xs-5">2022-04-18</p>
+                                <p class="content col-sm-7 col-xs-12">【2022年度】3.45円　2022年5月から2023年4月検針分の電気料金まで適用されます。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2022-04-15</p>
+                                <p class="content col-sm-7 col-xs-12">2022年3月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2022-03-11</p>
+                                <p class="content col-sm-7 col-xs-12">2022年2月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">ご利用明細を更新いたしました</p>
+                                <p class="date col-sm-2 col-xs-5">2022-02-27</p>
+                                <p class="content col-sm-7 col-xs-12">2022年1月のご利用明細をご確認いただける状態になりました</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">電気料金の算定期間変更について※対象11月以前の契約者様</p>
+                                <p class="date col-sm-2 col-xs-5">2021-12-23</p>
+                                <p class="content col-sm-7 col-xs-12">2022年2月ご請求分（2021年12月検針分）より算定期間を変更させていただきます。該当のお客様へは登録のメールアドレスへご案内をお送りしておりますのでご確認頂きますようお願いいたします。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">enひかり電気サービス開始</p>
+                                <p class="date col-sm-2 col-xs-5">2021-06-01</p>
+                                <p class="content col-sm-7 col-xs-12">2021年7月15日よりenひかりのオプションとしてenひかり電気のサービスをスタート致します。</p>
+                            </div>
+                                                    <div class="row news-item">
+                                <p class="title col-sm-3 col-xs-7">再生可能エネルギー発電促進賦課金</p>
+                                <p class="date col-sm-2 col-xs-5">2021-05-08</p>
+                                <p class="content col-sm-7 col-xs-12">【2021年度】3.36円　2021年5月から2022年4月検針分の電気料金まで適用されます。</p>
+                            </div>
+                                            </div>
+                
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+    <p class="copyright" style="color: white;">Copyright © 株式会社縁人 All Rights Reserved.</p>
+</footer>
+</div>
+
+
+<!-- Theme Base, Components and Settings -->
+<script src="https://enhikari.jp/denki/public/customer/js/theme.js"></script>
+<script src="https://enhikari.jp/denki/public/customer/js/theme.init.js"></script>
+<script src="https://enhikari.jp/denki/public/customer/vendor/jquery.easing/jquery.easing.min.js"></script>
+
+
+<!-- Custom js -->
+
+</body>
+</html>
