@@ -2,11 +2,23 @@ import 'package:en_denki/data/models.dart';
 import 'package:html/dom.dart';
 import 'package:html/parser.dart' as html;
 
+/// ページの構造が想定と違う。サイト改修時に原因を特定できるよう、見つからなかった要素を持つ。
+class PageStructureException extends FormatException {
+  new(this.page, this.selector) : super('$page: $selector が見つかりません');
+
+  /// どのページか (例: `ご利用明細`)。
+  final String page;
+
+  /// 見つからなかった要素の CSS セレクター。
+  final String selector;
+}
+
 /// enひかり電気マイページの HTML を解析する。
 ///
 /// サイト側に API は無いため、ブラウザが受け取るのと同じ HTML を読み取る。
 abstract final class EnDenkiParser {
   static final _monthPattern = RegExp(r'(\d{4})\s*年\s*(\d{1,2})\s*月');
+  static const _statementPage = 'ご利用明細';
   static final _numberPattern = RegExp(r'-?\d+(?:\.\d+)?');
 
   /// フォームに埋め込まれた CSRF トークン。
@@ -51,24 +63,37 @@ abstract final class EnDenkiParser {
 
   /// ログイン後トップページ (ご利用明細) を解析する。
   ///
-  /// 明細ページとして認識できない場合は [FormatException] を投げる。
+  /// 明細ページとして認識できない場合は [PageStructureException] を投げる。
+  /// 一部の月だけ読めなかった場合は [onSkipped] に理由を渡して読み飛ばす。
   static Statement parseStatement(
     String source, {
     required DateTime fetchedAt,
     List<NewsItem> news = const [],
+    void Function(String reason)? onSkipped,
   }) {
     final doc = html.parse(source);
     final history = doc.querySelector('#charge-history');
     final profile = doc.querySelector('#profile');
     if (history == null && profile == null) {
-      throw const FormatException('ご利用明細ページを認識できませんでした');
+      throw PageStructureException(_statementPage, '#charge-history, #profile');
     }
 
     // 同じ明細が PC 用とスマホ用の 2 回出力されるため、月ごとに 1 つへまとめる。
     final bills = <String, MonthlyBill>{};
-    for (final panel in doc.querySelectorAll('.charge-item')) {
-      final bill = _parseBill(panel);
-      if (bill != null) bills.putIfAbsent(bill.key, () => bill);
+    final panels = doc.querySelectorAll('.charge-item');
+    final skipped = <String>[];
+    for (final panel in panels) {
+      try {
+        final bill = _parseBill(panel);
+        bills.putIfAbsent(bill.key, () => bill);
+      } on PageStructureException catch (e) {
+        skipped.add(e.selector);
+        onSkipped?.call(e.message);
+      }
+    }
+    // 明細の枠はあるのに 1 件も読めないなら、サイトの構造が変わっている。
+    if (bills.isEmpty && skipped.isNotEmpty) {
+      throw PageStructureException(_statementPage, skipped.first);
     }
     final sorted = bills.values.toList()..sort((a, b) => b.key.compareTo(a.key));
 
@@ -94,11 +119,12 @@ abstract final class EnDenkiParser {
     );
   }
 
-  static MonthlyBill? _parseBill(Element panel) {
+  static MonthlyBill _parseBill(Element panel) {
     final title = panel.querySelector('.panel-heading');
     final match = title == null ? null : _monthPattern.firstMatch(title.text);
+    if (match == null) throw PageStructureException(_statementPage, '.charge-item .panel-heading (◯年◯月)');
     final total = _number(panel.querySelector('.total-price'));
-    if (match == null || total == null) return null;
+    if (total == null) throw PageStructureException(_statementPage, '.charge-item .total-price');
 
     final items = <BillItem>[];
     for (final row in panel.querySelectorAll('tr')) {

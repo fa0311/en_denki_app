@@ -71,7 +71,7 @@ class StatementScaffold extends ConsumerWidget {
   }
 }
 
-String _messageOf(Object error) => error is EnDenkiException ? error.message : '予期しないエラーが発生しました';
+String _messageOf(Object error) => error is EnDenkiException ? error.toString() : '予期しないエラーが発生しました';
 
 /// 再ログインが必要なエラーならログアウト、それ以外は再試行のボタン。
 class _ErrorAction extends ConsumerWidget {

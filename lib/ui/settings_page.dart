@@ -1,8 +1,10 @@
+import 'package:en_denki/app.dart';
 import 'package:en_denki/app_info.dart';
 import 'package:en_denki/background/bill_watcher.dart';
 import 'package:en_denki/providers.dart';
 import 'package:en_denki/ui/widgets/release_notice.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -141,6 +143,12 @@ class SettingsPage extends ConsumerWidget {
                         title: const Text('GitHub'),
                         subtitle: Text(githubRepository.fullName),
                         onTap: () => launchUrl(githubRepositoryUri, mode: LaunchMode.externalApplication),
+                      ),
+                      ListTile(
+                        leading: const Icon(Icons.receipt_long_outlined),
+                        title: const Text('ログ'),
+                        subtitle: const Text('通信やエラーの記録。不具合の報告に使えます'),
+                        onTap: () => context.push(AppRoutes.logs),
                       ),
                       ListTile(
                         leading: const Icon(Icons.description_outlined),

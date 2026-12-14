@@ -10,6 +10,12 @@ enひかり電気のご利用明細 (電気料金・使用量) を、スマー�
 > [!NOTE]
 > 株式会社縁人とは関係のない非公式アプリです。
 
+| ホーム | 明細 | 月の詳細 |
+| --- | --- | --- |
+| <img src="docs/screenshots/home.png" width="240" alt="ホーム"> | <img src="docs/screenshots/history.png" width="240" alt="明細"> | <img src="docs/screenshots/detail.png" width="240" alt="月の詳細"> |
+
+<sub>スクリーンショットはモックモードの架空のデータです。</sub>
+
 ## Features
 
 - **最新月の料金をひと目で** — 合計金額・使用量・実質単価 (円/kWh)・前月比
@@ -19,6 +25,7 @@ enひかり電気のご利用明細 (電気料金・使用量) を、スマー�
 - **お知らせ** — enひかり電気からのお知らせ一覧
 - **新着通知** — 新しい月の明細が出たら通知 (約 6 時間おきに端末が確認)
 - **オフライン表示** — 最後に取得した内容を保存して即表示
+- **ログ** — 通信やエラーの記録をアプリ内で確認・コピー (ID・パスワード・明細の中身は記録しません)
 - Material You (壁紙に合わせた配色) / ダークテーマ対応
 
 ## しくみ
@@ -43,6 +50,7 @@ mise install
 flutter pub get
 dart run build_runner build   # freezed / riverpod / json_serializable のコード生成
 flutter run
+flutter run --dart-define=USE_MOCK=true   # ログインせず、サイトにも接続せずに架空のデータで起動
 ```
 
 ```sh
@@ -61,7 +69,8 @@ EN_DENKI_ID=... EN_DENKI_PASSWORD=... dart run tool/fetch.dart
 | `lib/ui/` | 画面 |
 | `test/fixtures/` | 実際のページを保存し、個人情報を置き換えた HTML |
 
-サイトの HTML 構造が変わると取得できなくなります。その場合は `test/fixtures/` を新しい HTML に差し替え、
+サイトの HTML 構造が変わると取得できなくなります。そのときは、見つからなかった要素 (CSS セレクター) が
+エラー画面と「設定 → ログ」に表示されます。`test/fixtures/` を新しい HTML に差し替え、
 `lib/data/en_denki_parser.dart` を直してください。
 
 ## リリース

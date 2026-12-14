@@ -1,7 +1,7 @@
 name: en_denki
 description: enひかり電気のご利用明細ビューア (非公式)
 publish_to: none
-version: 1.0.1+2
+version: 1.1.0+3
 
 environment:
   sdk: ^3.14.3
@@ -34,6 +34,8 @@ dependencies:
   pub_semver: ^2.2.0
   riverpod_annotation: ^4.0.8
   shared_preferences: ^2.5.6
+  talker: ^5.3.0
+  talker_dio_logger: ^5.3.0
   url_launcher: ^6.3.3
   workmanager: ^0.10.10
 

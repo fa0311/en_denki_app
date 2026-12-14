@@ -12,7 +12,9 @@ part of 'providers.dart';
 @ProviderFor(credentialStore)
 final credentialStoreProvider = CredentialStoreProvider._();
 
-final class CredentialStoreProvider extends $FunctionalProvider<CredentialStore, CredentialStore, CredentialStore>
+final class CredentialStoreProvider
+    extends
+        $FunctionalProvider<CredentialStore, CredentialStore, CredentialStore>
     with $Provider<CredentialStore> {
   CredentialStoreProvider._()
     : super(
@@ -30,7 +32,8 @@ final class CredentialStoreProvider extends $FunctionalProvider<CredentialStore,
 
   @$internal
   @override
-  $ProviderElement<CredentialStore> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<CredentialStore> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   CredentialStore create(Ref ref) {
@@ -51,7 +54,8 @@ String _$credentialStoreHash() => r'868fa6f949a3ccc9965b1ea1c4b6d01376367575';
 @ProviderFor(statementCache)
 final statementCacheProvider = StatementCacheProvider._();
 
-final class StatementCacheProvider extends $FunctionalProvider<StatementCache, StatementCache, StatementCache>
+final class StatementCacheProvider
+    extends $FunctionalProvider<StatementCache, StatementCache, StatementCache>
     with $Provider<StatementCache> {
   StatementCacheProvider._()
     : super(
@@ -69,7 +73,8 @@ final class StatementCacheProvider extends $FunctionalProvider<StatementCache, S
 
   @$internal
   @override
-  $ProviderElement<StatementCache> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<StatementCache> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   StatementCache create(Ref ref) {
@@ -90,7 +95,8 @@ String _$statementCacheHash() => r'2cac61a9faa9497b050fb17cad3311a203befaa4';
 @ProviderFor(settingsStore)
 final settingsStoreProvider = SettingsStoreProvider._();
 
-final class SettingsStoreProvider extends $FunctionalProvider<SettingsStore, SettingsStore, SettingsStore>
+final class SettingsStoreProvider
+    extends $FunctionalProvider<SettingsStore, SettingsStore, SettingsStore>
     with $Provider<SettingsStore> {
   SettingsStoreProvider._()
     : super(
@@ -108,7 +114,8 @@ final class SettingsStoreProvider extends $FunctionalProvider<SettingsStore, Set
 
   @$internal
   @override
-  $ProviderElement<SettingsStore> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<SettingsStore> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   SettingsStore create(Ref ref) {
@@ -129,7 +136,8 @@ String _$settingsStoreHash() => r'9d410979354e321ba6655ce185bcbf3d495ef560';
 @ProviderFor(enDenkiClient)
 final enDenkiClientProvider = EnDenkiClientProvider._();
 
-final class EnDenkiClientProvider extends $FunctionalProvider<EnDenkiClient, EnDenkiClient, EnDenkiClient>
+final class EnDenkiClientProvider
+    extends $FunctionalProvider<EnDenkiClient, EnDenkiClient, EnDenkiClient>
     with $Provider<EnDenkiClient> {
   EnDenkiClientProvider._()
     : super(
@@ -147,7 +155,8 @@ final class EnDenkiClientProvider extends $FunctionalProvider<EnDenkiClient, EnD
 
   @$internal
   @override
-  $ProviderElement<EnDenkiClient> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<EnDenkiClient> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   EnDenkiClient create(Ref ref) {
@@ -172,7 +181,8 @@ final initialSettingsProvider = InitialSettingsProvider._();
 
 /// 起動時に読み込んだ設定。`main` で上書きして渡す。
 
-final class InitialSettingsProvider extends $FunctionalProvider<AppSettings, AppSettings, AppSettings>
+final class InitialSettingsProvider
+    extends $FunctionalProvider<AppSettings, AppSettings, AppSettings>
     with $Provider<AppSettings> {
   /// 起動時に読み込んだ設定。`main` で上書きして渡す。
   InitialSettingsProvider._()
@@ -191,7 +201,8 @@ final class InitialSettingsProvider extends $FunctionalProvider<AppSettings, App
 
   @$internal
   @override
-  $ProviderElement<AppSettings> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<AppSettings> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   AppSettings create(Ref ref) {
@@ -255,7 +266,13 @@ abstract class _$Settings extends $Notifier<AppSettings> {
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<AppSettings, AppSettings>;
     final element =
-        ref.element as $ClassProviderElement<AnyNotifier<AppSettings, AppSettings>, AppSettings, Object?, Object?>;
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AppSettings, AppSettings>,
+              AppSettings,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }
@@ -315,7 +332,8 @@ abstract class _$Auth extends $AsyncNotifier<Credentials?> {
 final statementControllerProvider = StatementControllerProvider._();
 
 /// ご利用明細。キャッシュを先に表示し、古ければ裏で取り直す。
-final class StatementControllerProvider extends $AsyncNotifierProvider<StatementController, Statement?> {
+final class StatementControllerProvider
+    extends $AsyncNotifierProvider<StatementController, Statement?> {
   /// ご利用明細。キャッシュを先に表示し、古ければ裏で取り直す。
   StatementControllerProvider._()
     : super(
@@ -336,7 +354,8 @@ final class StatementControllerProvider extends $AsyncNotifierProvider<Statement
   StatementController create() => StatementController();
 }
 
-String _$statementControllerHash() => r'39e82aac6a06d0f554d40fdc32558fce014242a2';
+String _$statementControllerHash() =>
+    r'39e82aac6a06d0f554d40fdc32558fce014242a2';
 
 /// ご利用明細。キャッシュを先に表示し、古ければ裏で取り直す。
 
@@ -365,7 +384,8 @@ final billWatcherSyncProvider = BillWatcherSyncProvider._();
 
 /// ログイン状態と設定に合わせて、新着明細の定期チェックを登録・解除する。
 
-final class BillWatcherSyncProvider extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
+final class BillWatcherSyncProvider
+    extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
   /// ログイン状態と設定に合わせて、新着明細の定期チェックを登録・解除する。
   BillWatcherSyncProvider._()
@@ -384,7 +404,8 @@ final class BillWatcherSyncProvider extends $FunctionalProvider<AsyncValue<void>
 
   @$internal
   @override
-  $FutureProviderElement<void> $createElement($ProviderPointer pointer) => $FutureProviderElement(pointer);
+  $FutureProviderElement<void> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
 
   @override
   FutureOr<void> create(Ref ref) {

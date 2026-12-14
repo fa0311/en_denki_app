@@ -6,6 +6,9 @@ import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 
 import 'package:en_denki/data/en_denki_parser.dart';
 import 'package:en_denki/data/models.dart';
+import 'package:en_denki/logger.dart';
+import 'package:talker/talker.dart';
+import 'package:talker_dio_logger/talker_dio_logger.dart';
 
 /// マイページ取得時のエラー。[message] はそのまま画面に表示できる文言。
 sealed class EnDenkiException implements Exception {
@@ -32,15 +35,32 @@ final class NetworkException extends EnDenkiException {
 
 /// サーバーが想定外の応答を返した (メンテナンス・サイト改修など)。
 final class UnexpectedResponseException extends EnDenkiException {
-  const new([
-    super.message = 'enひかり電気のサイトから想定外の応答がありました。時間をおいてお試しください',
-  ]);
+  const new([this.detail]) : super('enひかり電気のサイトから想定外の応答がありました。時間をおいてお試しください');
+
+  /// 原因の手がかり (見つからなかった要素や HTTP ステータス)。
+  final String? detail;
+
+  @override
+  String toString() => detail == null ? message : '$message ($detail)';
 }
 
 /// enひかり電気マイページ (https://enhikari.jp/denki/) へ端末から直接アクセスする。
 class EnDenkiClient {
-  new({Dio? dio}) : _dio = dio ?? Dio() {
-    _dio.interceptors.add(CookieManager(_cookies));
+  new({Dio? dio, Talker? log}) : _dio = dio ?? Dio(), _log = log ?? appLog {
+    _dio.interceptors
+      ..add(CookieManager(_cookies))
+      ..add(
+        // ID・パスワード・Cookie・明細の HTML を残さないよう、URL とステータスだけ記録する。
+        TalkerDioLogger(
+          talker: _log,
+          settings: const TalkerDioLoggerSettings(
+            printRequestData: false,
+            printResponseData: false,
+            printErrorData: false,
+            printErrorHeaders: false,
+          ),
+        ),
+      );
     _dio.options
       ..baseUrl = baseUrl
       ..connectTimeout = const Duration(seconds: 15)
@@ -57,6 +77,7 @@ class EnDenkiClient {
   static const _loginPath = '/login';
 
   final Dio _dio;
+  final Talker _log;
 
   // セッション Cookie はメモリにだけ保持し、取得のたびに破棄する。
   final _cookies = CookieJar();
@@ -73,7 +94,7 @@ class EnDenkiClient {
       final loginPage = await _dio.get<String>(_loginPath);
       final loginHtml = loginPage.data ?? '';
       final token = EnDenkiParser.csrfToken(loginHtml);
-      if (token == null) throw const UnexpectedResponseException();
+      if (token == null) throw PageStructureException('ログイン', 'input[name="_token"]');
       final news = EnDenkiParser.parseNews(loginHtml);
 
       final posted = await _dio.post<String>(
@@ -100,21 +121,26 @@ class EnDenkiClient {
       final next = _redirectTarget(home);
       if (next != null) {
         if (_isLogin(next)) throw const InvalidCredentialsException();
-        throw const UnexpectedResponseException();
+        throw UnexpectedResponseException('${location.path} から ${next.path} へ転送されました');
       }
 
-      try {
-        return EnDenkiParser.parseStatement(
-          home.data ?? '',
-          news: news,
-          fetchedAt: now(),
-        );
-      } on FormatException {
-        throw const UnexpectedResponseException();
-      }
+      final statement = EnDenkiParser.parseStatement(
+        home.data ?? '',
+        news: news,
+        fetchedAt: now(),
+        onSkipped: (reason) => _log.warning('読み取れない明細を飛ばしました ($reason)'),
+      );
+      _log.info('明細を取得しました (${statement.bills.length} か月分)');
+      return statement;
+    } on PageStructureException catch (e) {
+      _log.error('ページの構造が想定と違います (${e.message})');
+      throw UnexpectedResponseException(e.message);
+    } on InvalidCredentialsException catch (e) {
+      _log.warning('ログインできませんでした (${e.message})');
+      rethrow;
     } on DioException catch (e) {
       throw switch (e.type) {
-        DioExceptionType.badResponse => const UnexpectedResponseException(),
+        DioExceptionType.badResponse => UnexpectedResponseException('HTTP ${e.response?.statusCode}'),
         _ when e.error is EnDenkiException => e.error! as EnDenkiException,
         _ => const NetworkException(),
       };

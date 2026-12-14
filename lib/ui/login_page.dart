@@ -33,7 +33,7 @@ class LoginPage extends HookConsumerWidget {
         TextInput.finishAutofillContext();
         // 成功するとルーターがホームへ切り替える。
       } on EnDenkiException catch (e) {
-        if (context.mounted) errorMessage.value = e.message;
+        if (context.mounted) errorMessage.value = e.toString();
       } finally {
         if (context.mounted) busy.value = false;
       }

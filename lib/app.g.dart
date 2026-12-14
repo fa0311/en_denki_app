@@ -12,7 +12,9 @@ part of 'app.dart';
 @ProviderFor(router)
 final routerProvider = RouterProvider._();
 
-final class RouterProvider extends $FunctionalProvider<GoRouter, GoRouter, GoRouter> with $Provider<GoRouter> {
+final class RouterProvider
+    extends $FunctionalProvider<GoRouter, GoRouter, GoRouter>
+    with $Provider<GoRouter> {
   RouterProvider._()
     : super(
         from: null,
@@ -29,7 +31,8 @@ final class RouterProvider extends $FunctionalProvider<GoRouter, GoRouter, GoRou
 
   @$internal
   @override
-  $ProviderElement<GoRouter> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<GoRouter> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   GoRouter create(Ref ref) {
@@ -45,4 +48,4 @@ final class RouterProvider extends $FunctionalProvider<GoRouter, GoRouter, GoRou
   }
 }
 
-String _$routerHash() => r'1a333fef015bd4fe89e253122b6cdafb09d0755a';
+String _$routerHash() => r'd774cb15be853e7173ea30c357a975e347d87e48';

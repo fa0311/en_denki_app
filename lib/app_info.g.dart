@@ -15,7 +15,8 @@ final packageInfoProvider = PackageInfoProvider._();
 
 /// `main` で読み込んだ値で上書きして渡す。
 
-final class PackageInfoProvider extends $FunctionalProvider<PackageInfo, PackageInfo, PackageInfo>
+final class PackageInfoProvider
+    extends $FunctionalProvider<PackageInfo, PackageInfo, PackageInfo>
     with $Provider<PackageInfo> {
   /// `main` で読み込んだ値で上書きして渡す。
   PackageInfoProvider._()
@@ -34,7 +35,8 @@ final class PackageInfoProvider extends $FunctionalProvider<PackageInfo, Package
 
   @$internal
   @override
-  $ProviderElement<PackageInfo> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<PackageInfo> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   PackageInfo create(Ref ref) {
@@ -59,7 +61,8 @@ final latestReleaseProvider = LatestReleaseProvider._();
 
 /// GitHub Releases にある最新バージョン。
 
-final class LatestReleaseProvider extends $FunctionalProvider<AsyncValue<Version>, Version, FutureOr<Version>>
+final class LatestReleaseProvider
+    extends $FunctionalProvider<AsyncValue<Version>, Version, FutureOr<Version>>
     with $FutureModifier<Version>, $FutureProvider<Version> {
   /// GitHub Releases にある最新バージョン。
   LatestReleaseProvider._()
@@ -78,7 +81,8 @@ final class LatestReleaseProvider extends $FunctionalProvider<AsyncValue<Version
 
   @$internal
   @override
-  $FutureProviderElement<Version> $createElement($ProviderPointer pointer) => $FutureProviderElement(pointer);
+  $FutureProviderElement<Version> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
 
   @override
   FutureOr<Version> create(Ref ref) {
@@ -95,7 +99,9 @@ final availableUpdateProvider = AvailableUpdateProvider._();
 
 /// インストール中のものより新しいバージョン (無ければ null)。
 
-final class AvailableUpdateProvider extends $FunctionalProvider<Version?, Version?, Version?> with $Provider<Version?> {
+final class AvailableUpdateProvider
+    extends $FunctionalProvider<Version?, Version?, Version?>
+    with $Provider<Version?> {
   /// インストール中のものより新しいバージョン (無ければ null)。
   AvailableUpdateProvider._()
     : super(
@@ -113,7 +119,8 @@ final class AvailableUpdateProvider extends $FunctionalProvider<Version?, Versio
 
   @$internal
   @override
-  $ProviderElement<Version?> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<Version?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   Version? create(Ref ref) {

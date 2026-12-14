@@ -6,6 +6,7 @@ import 'package:en_denki/ui/bill_detail_page.dart';
 import 'package:en_denki/ui/dashboard_page.dart';
 import 'package:en_denki/ui/history_page.dart';
 import 'package:en_denki/ui/home_shell.dart';
+import 'package:en_denki/ui/log_page.dart';
 import 'package:en_denki/ui/login_page.dart';
 import 'package:en_denki/ui/news_page.dart';
 import 'package:en_denki/ui/settings_page.dart';
@@ -25,6 +26,7 @@ abstract final class AppRoutes {
   static const history = '/history';
   static const news = '/news';
   static const settings = '/settings';
+  static const logs = '/logs';
   static String bill(String key) => '/bill/$key';
 }
 
@@ -78,6 +80,10 @@ GoRouter router(Ref ref) {
               routes: [GoRoute(path: path, builder: (context, state) => page)],
             ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.logs,
+        builder: (context, state) => const LogPage(),
       ),
       GoRoute(
         path: '/bill/:key',

@@ -25,16 +25,19 @@ _MonthlyBill _$MonthlyBillFromJson(Map<String, dynamic> json) => _MonthlyBill(
   month: (json['month'] as num).toInt(),
   total: (json['total'] as num).toDouble(),
   items:
-      (json['items'] as List<dynamic>?)?.map((e) => BillItem.fromJson(e as Map<String, dynamic>)).toList() ??
+      (json['items'] as List<dynamic>?)
+          ?.map((e) => BillItem.fromJson(e as Map<String, dynamic>))
+          .toList() ??
       const <BillItem>[],
 );
 
-Map<String, dynamic> _$MonthlyBillToJson(_MonthlyBill instance) => <String, dynamic>{
-  'year': instance.year,
-  'month': instance.month,
-  'total': instance.total,
-  'items': instance.items.map((e) => e.toJson()).toList(),
-};
+Map<String, dynamic> _$MonthlyBillToJson(_MonthlyBill instance) =>
+    <String, dynamic>{
+      'year': instance.year,
+      'month': instance.month,
+      'total': instance.total,
+      'items': instance.items.map((e) => e.toJson()).toList(),
+    };
 
 _Account _$AccountFromJson(Map<String, dynamic> json) => _Account(
   customerId: json['customerId'] as String,
@@ -62,16 +65,21 @@ Map<String, dynamic> _$NewsItemToJson(_NewsItem instance) => <String, dynamic>{
 
 _Statement _$StatementFromJson(Map<String, dynamic> json) => _Statement(
   account: Account.fromJson(json['account'] as Map<String, dynamic>),
-  bills: (json['bills'] as List<dynamic>).map((e) => MonthlyBill.fromJson(e as Map<String, dynamic>)).toList(),
+  bills: (json['bills'] as List<dynamic>)
+      .map((e) => MonthlyBill.fromJson(e as Map<String, dynamic>))
+      .toList(),
   fetchedAt: DateTime.parse(json['fetchedAt'] as String),
   news:
-      (json['news'] as List<dynamic>?)?.map((e) => NewsItem.fromJson(e as Map<String, dynamic>)).toList() ??
+      (json['news'] as List<dynamic>?)
+          ?.map((e) => NewsItem.fromJson(e as Map<String, dynamic>))
+          .toList() ??
       const <NewsItem>[],
 );
 
-Map<String, dynamic> _$StatementToJson(_Statement instance) => <String, dynamic>{
-  'account': instance.account.toJson(),
-  'bills': instance.bills.map((e) => e.toJson()).toList(),
-  'fetchedAt': instance.fetchedAt.toIso8601String(),
-  'news': instance.news.map((e) => e.toJson()).toList(),
-};
+Map<String, dynamic> _$StatementToJson(_Statement instance) =>
+    <String, dynamic>{
+      'account': instance.account.toJson(),
+      'bills': instance.bills.map((e) => e.toJson()).toList(),
+      'fetchedAt': instance.fetchedAt.toIso8601String(),
+      'news': instance.news.map((e) => e.toJson()).toList(),
+    };

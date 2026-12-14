@@ -78,11 +78,46 @@ void main() {
       expect(Statement.fromJson(statement.toJson()), statement);
     });
 
-    test('明細ページでなければ FormatException', () {
+    test('明細ページでなければ、見つからない要素つきの PageStructureException', () {
       expect(
         () => EnDenkiParser.parseStatement(fixture('login.html'), fetchedAt: DateTime(2026)),
-        throwsFormatException,
+        throwsA(
+          isA<PageStructureException>()
+              .having((e) => e.selector, 'selector', '#charge-history, #profile')
+              .having((e) => e.message, 'message', 'ご利用明細: #charge-history, #profile が見つかりません'),
+        ),
       );
+    });
+
+    test('合計金額の要素が無くなったら、その要素名で失敗する', () {
+      final broken = fixture('home.html').replaceAll('total-price', 'total-amount');
+      expect(
+        () => EnDenkiParser.parseStatement(broken, fetchedAt: DateTime(2026)),
+        throwsA(isA<PageStructureException>().having((e) => e.selector, 'selector', '.charge-item .total-price')),
+      );
+    });
+
+    test('一部の月だけ読めないときは、理由を伝えて残りを返す', () {
+      final source = fixture('home.html');
+      final marker = RegExp(r'2026\s*年\s*11\s*月');
+      expect(marker.hasMatch(source), isTrue);
+      final skipped = <String>[];
+      final partial = EnDenkiParser.parseStatement(
+        source.replaceAll(marker, '最新月'),
+        fetchedAt: DateTime(2026),
+        onSkipped: skipped.add,
+      );
+      expect(partial.bills.map((b) => b.key), ['2026-10']);
+      expect(skipped, isNotEmpty);
+      expect(skipped.first, contains('.panel-heading'));
+    });
+
+    test('明細がまだ 1 件も無い契約は空の一覧になる', () {
+      final empty = EnDenkiParser.parseStatement(
+        '<div id="profile"></div><div id="charge-history"></div>',
+        fetchedAt: DateTime(2026),
+      );
+      expect(empty.bills, isEmpty);
     });
   });
 }
