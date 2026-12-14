@@ -67,11 +67,11 @@ jobs:
             echo "Release $RELEASE_VERSION does not exist. Continuing."
           fi
 
-  # pubspec.yaml の version を上げて main に push すると、その版の APK を Release に公開する。
-  release-android:
+  # 署名付き APK を毎回ビルドして成果物に残す。
+  # pubspec.yaml の version を上げて main に push したときだけ、その APK を Release に公開する。
+  build-android:
     runs-on: ubuntu-latest
     needs: [test, check-release]
-    if: github.ref == 'refs/heads/main' && needs.check-release.outputs.release_exists != 'true'
     env:
       APK_NAME: en_denki-${{ needs.check-release.outputs.full_version }}-android-release.apk
     steps:
@@ -81,7 +81,7 @@ jobs:
       - name: Set up tools
         uses: jdx/mise-action@v4
         with:
-          install_args: java flutter
+          install_args: java flutter sops
 
       - name: Get dependencies
         run: mise exec -- flutter pub get
@@ -90,24 +90,29 @@ jobs:
         run: mise exec -- dart run build_runner build
 
       # 毎回同じ鍵で署名しないと、インストール済みのアプリへ上書き更新できない。
+      # 鍵は sops で暗号化して secrets.enc.yaml に入れてあり、SOPS_AGE_KEY で復号する。
       - name: Set up release signing
+        id: signing
         env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::KEYSTORE_BASE64 secret is not set. Refusing to publish an APK signed with a throwaway debug key."
-            exit 1
+          if [ -z "$SOPS_AGE_KEY" ]; then
+            echo "::warning::SOPS_AGE_KEY secret is not set. Building with a throwaway debug key; this APK will not be released."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
-          echo "$KEYSTORE_BASE64" | base64 --decode > android/release.jks
+          secret() { mise exec -- sops decrypt --extract "[\"$1\"]" secrets.enc.yaml; }
+          for name in keystore_password key_password; do
+            echo "::add-mask::$(secret "$name")"
+          done
+          secret keystore_base64 | base64 --decode > android/release.jks
           {
             echo "storeFile=release.jks"
-            echo "storePassword=$KEYSTORE_PASSWORD"
-            echo "keyAlias=$KEY_ALIAS"
-            echo "keyPassword=$KEY_PASSWORD"
+            echo "storePassword=$(secret keystore_password)"
+            echo "keyAlias=$(secret key_alias)"
+            echo "keyPassword=$(secret key_password)"
           } > android/key.properties
+          echo "signed=true" >> "$GITHUB_OUTPUT"
 
       - name: Build Android APK
         run: mise exec -- flutter build apk --release
@@ -117,7 +122,18 @@ jobs:
           mkdir -p dist
           cp build/app/outputs/flutter-apk/app-release.apk "dist/$APK_NAME"
 
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.APK_NAME }}
+          path: dist/${{ env.APK_NAME }}
+          if-no-files-found: error
+
       - name: Create GitHub Release
+        if: >-
+          github.ref == 'refs/heads/main'
+          && needs.check-release.outputs.release_exists != 'true'
+          && steps.signing.outputs.signed == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.check-release.outputs.release_version }}

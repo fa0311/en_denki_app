@@ -1,0 +1,7 @@
+creation_rules:
+  - path_regex: secrets\.enc\.yaml$
+    key_groups:
+      - age:
+          - age1x3shvnhnug0hkeqffjevhwaavnqqmyl65zdkp9n9ascjyj3xgcjs9uzpdz
+        pgp:
+          - EAB5AF5AA7ED7A16C4027B5283A8A5E74872A8AA

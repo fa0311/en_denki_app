@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# 署名鍵まわりの平文 (暗号化済みの secrets.enc.yaml と keys-ci-age.txt.gpg だけをコミットする)
+ci-age.txt
+keys-ci-age.txt
+*.jks
+key.properties

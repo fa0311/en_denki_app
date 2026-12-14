@@ -66,17 +66,42 @@ EN_DENKI_ID=... EN_DENKI_PASSWORD=... dart run tool/fetch.dart
 
 ## リリース
 
-`pubspec.yaml` の `version` を上げて `main` に push すると、GitHub Actions がテスト → ビルド → 署名して
-GitHub Release に APK を公開します (同じバージョンの Release が既にあれば何もしません)。
+push するたびに GitHub Actions がテスト → 署名付き APK のビルドを行い、APK を成果物 (Artifacts) に残します。
+`pubspec.yaml` の `version` を上げて `main` に push すると、その APK を GitHub Release に公開します
+(同じバージョンの Release が既にあれば公開はしません)。
 
-署名には次の Repository secrets を使います。鍵を変えるとインストール済みのアプリへ上書き更新できなくなります。
+### 署名鍵
 
-| Secret | 内容 |
+毎回同じ鍵で署名しないと、インストール済みのアプリへ上書き更新できません。
+鍵は [sops](https://github.com/getsops/sops) で暗号化してリポジトリに入れてあります。
+
+| ファイル | 内容 |
 | --- | --- |
-| `KEYSTORE_BASE64` | キーストア (`.jks`) を base64 にしたもの |
-| `KEYSTORE_PASSWORD` | キーストアのパスワード |
-| `KEY_ALIAS` | 鍵のエイリアス |
-| `KEY_PASSWORD` | 鍵のパスワード |
+| `secrets.enc.yaml` | `keystore_base64` (キーストアを base64 にしたもの) / `keystore_password` / `key_alias` / `key_password` |
+| `keys-ci-age.txt.gpg` | CI 用 age 秘密鍵をメンテナの PGP 鍵で暗号化したもの |
+| `.sops.yaml` | 復号できる鍵: CI 用 age 鍵 + メンテナの PGP 鍵 `EAB5AF5AA7ED7A16C4027B5283A8A5E74872A8AA` |
 
-手元でリリースビルドする場合は `android/key.properties` (`storeFile` / `storePassword` / `keyAlias` / `keyPassword`) を置きます。
-無ければ debug 鍵で署名されます。
+GitHub Actions は Repository secret `SOPS_AGE_KEY` (CI 用 age 秘密鍵) で復号します。
+
+手元でリリースビルドする場合は、鍵を取り出して `android/` に置きます (どちらも `.gitignore` 済み)。無ければ debug 鍵で署名されます。
+
+```sh
+sops decrypt --extract '["keystore_base64"]' secrets.enc.yaml | base64 --decode > android/release.jks
+cat > android/key.properties <<EOF
+storeFile=release.jks
+storePassword=$(sops decrypt --extract '["keystore_password"]' secrets.enc.yaml)
+keyAlias=$(sops decrypt --extract '["key_alias"]' secrets.enc.yaml)
+keyPassword=$(sops decrypt --extract '["key_password"]' secrets.enc.yaml)
+EOF
+flutter build apk --release
+```
+
+CI 用の鍵を作り直すとき:
+
+```sh
+age-keygen -o ci-age.txt
+sed -i "s/age1[0-9a-z]*/$(grep -o 'age1[0-9a-z]*' ci-age.txt)/" .sops.yaml
+sops updatekeys secrets.enc.yaml
+gpg -e -r EAB5AF5AA7ED7A16C4027B5283A8A5E74872A8AA -o keys-ci-age.txt.gpg ci-age.txt
+gh secret set SOPS_AGE_KEY < ci-age.txt
+```
