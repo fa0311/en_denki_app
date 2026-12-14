@@ -58,114 +58,120 @@ class SettingsPage extends ConsumerWidget {
       body: CustomScrollView(
         slivers: [
           const SliverAppBar.large(title: Text('設定')),
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-            sliver: SliverList.list(
-              children: [
-                const ReleaseNotice(),
-                header('アカウント'),
-                TileGroup(
-                  children: [
-                    ListTile(
-                      leading: const Icon(Icons.person_outline_rounded),
-                      title: const Text('お客様ID'),
-                      subtitle: Text(account?.customerId ?? customerId ?? '—'),
-                    ),
-                    if (account?.email case final email?)
+          SliverSafeArea(
+            top: false,
+            sliver: SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+              sliver: SliverList.list(
+                children: [
+                  const ReleaseNotice(),
+                  header('アカウント'),
+                  TileGroup(
+                    children: [
                       ListTile(
-                        leading: const Icon(Icons.mail_outline_rounded),
-                        title: const Text('メールアドレス'),
-                        subtitle: Text(email),
+                        leading: const Icon(Icons.person_outline_rounded),
+                        title: const Text('お客様ID'),
+                        subtitle: Text(account?.customerId ?? customerId ?? '—'),
                       ),
-                    if (account?.status case final status?)
-                      ListTile(
-                        leading: const Icon(Icons.verified_outlined),
-                        title: const Text('契約状況'),
-                        subtitle: Text(status),
-                      ),
-                    ListTile(
-                      leading: const Icon(Icons.open_in_new_rounded),
-                      title: const Text('公式サイトを開く'),
-                      subtitle: const Text('お客様情報の変更はこちら'),
-                      onTap: () => launchUrl(officialSiteUri, mode: LaunchMode.externalApplication),
-                    ),
-                  ],
-                ),
-                header('通知'),
-                TileGroup(
-                  children: [
-                    SwitchListTile(
-                      secondary: const Icon(Icons.notifications_active_outlined),
-                      title: const Text('新しい明細を通知'),
-                      subtitle: const Text('新しい月の電気料金が確定したらお知らせします'),
-                      value: settings.notifyNewBill,
-                      onChanged: (enabled) => toggleNotification(enabled: enabled),
-                    ),
-                  ],
-                ),
-                header('表示'),
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text('テーマ', style: theme.textTheme.bodyLarge),
-                        const Gap(12),
-                        SegmentedButton<ThemeMode>(
-                          segments: const [
-                            ButtonSegment(value: ThemeMode.system, label: Text('自動')),
-                            ButtonSegment(value: ThemeMode.light, label: Text('ライト')),
-                            ButtonSegment(value: ThemeMode.dark, label: Text('ダーク')),
-                          ],
-                          selected: {settings.themeMode},
-                          onSelectionChanged: (selection) =>
-                              ref.read(settingsProvider.notifier).setThemeMode(selection.single),
+                      if (account?.email case final email?)
+                        ListTile(
+                          leading: const Icon(Icons.mail_outline_rounded),
+                          title: const Text('メールアドレス'),
+                          subtitle: Text(email),
                         ),
-                      ],
+                      if (account?.status case final status?)
+                        ListTile(
+                          leading: const Icon(Icons.verified_outlined),
+                          title: const Text('契約状況'),
+                          subtitle: Text(status),
+                        ),
+                      ListTile(
+                        leading: const Icon(Icons.open_in_new_rounded),
+                        title: const Text('公式サイトを開く'),
+                        subtitle: const Text('お客様情報の変更はこちら'),
+                        onTap: () => launchUrl(officialSiteUri, mode: LaunchMode.externalApplication),
+                      ),
+                    ],
+                  ),
+                  header('通知'),
+                  TileGroup(
+                    children: [
+                      SwitchListTile(
+                        secondary: const Icon(Icons.notifications_active_outlined),
+                        title: const Text('新しい明細を通知'),
+                        subtitle: const Text('新しい月の電気料金が確定したらお知らせします'),
+                        value: settings.notifyNewBill,
+                        onChanged: (enabled) => toggleNotification(enabled: enabled),
+                      ),
+                    ],
+                  ),
+                  header('表示'),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text('テーマ', style: theme.textTheme.bodyLarge),
+                          const Gap(12),
+                          SegmentedButton<ThemeMode>(
+                            segments: const [
+                              ButtonSegment(value: ThemeMode.system, label: Text('自動')),
+                              ButtonSegment(value: ThemeMode.light, label: Text('ライト')),
+                              ButtonSegment(value: ThemeMode.dark, label: Text('ダーク')),
+                            ],
+                            selected: {settings.themeMode},
+                            onSelectionChanged: (selection) =>
+                                ref.read(settingsProvider.notifier).setThemeMode(selection.single),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                header('このアプリについて'),
-                TileGroup(
-                  children: [
-                    ListTile(
-                      leading: const Icon(Icons.info_outline_rounded),
-                      title: const Text('バージョン'),
-                      subtitle: Text('${info.version} (${info.buildNumber})'),
-                    ),
-                    ListTile(
-                      leading: const Icon(Icons.code_rounded),
-                      title: const Text('GitHub'),
-                      subtitle: Text(githubRepository.fullName),
-                      onTap: () => launchUrl(githubRepositoryUri, mode: LaunchMode.externalApplication),
-                    ),
-                    ListTile(
-                      leading: const Icon(Icons.description_outlined),
-                      title: const Text('ライセンス'),
-                      onTap: () =>
-                          showLicensePage(context: context, applicationName: appName, applicationVersion: info.version),
-                    ),
-                  ],
-                ),
-                const Gap(24),
-                OutlinedButton.icon(
-                  onPressed: confirmLogout,
-                  icon: const Icon(Icons.logout_rounded),
-                  label: const Text('ログアウト'),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(52),
-                    foregroundColor: scheme.error,
+                  header('このアプリについて'),
+                  TileGroup(
+                    children: [
+                      ListTile(
+                        leading: const Icon(Icons.info_outline_rounded),
+                        title: const Text('バージョン'),
+                        subtitle: Text('${info.version} (${info.buildNumber})'),
+                      ),
+                      ListTile(
+                        leading: const Icon(Icons.code_rounded),
+                        title: const Text('GitHub'),
+                        subtitle: Text(githubRepository.fullName),
+                        onTap: () => launchUrl(githubRepositoryUri, mode: LaunchMode.externalApplication),
+                      ),
+                      ListTile(
+                        leading: const Icon(Icons.description_outlined),
+                        title: const Text('ライセンス'),
+                        onTap: () => showLicensePage(
+                          context: context,
+                          applicationName: appName,
+                          applicationVersion: info.version,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                const Gap(16),
-                Text(
-                  'このアプリは株式会社縁人とは関係のない非公式アプリです。\n'
-                  'ログイン情報は端末内に暗号化して保存され、enhikari.jp 以外には送信されません。',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-                ),
-              ],
+                  const Gap(24),
+                  OutlinedButton.icon(
+                    onPressed: confirmLogout,
+                    icon: const Icon(Icons.logout_rounded),
+                    label: const Text('ログアウト'),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(52),
+                      foregroundColor: scheme.error,
+                    ),
+                  ),
+                  const Gap(16),
+                  Text(
+                    'このアプリは株式会社縁人とは関係のない非公式アプリです。\n'
+                    'ログイン情報は端末内に暗号化して保存され、enhikari.jp 以外には送信されません。',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
             ),
           ),
         ],

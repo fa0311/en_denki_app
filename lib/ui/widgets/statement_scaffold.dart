@@ -49,16 +49,19 @@ class StatementScaffold extends ConsumerWidget {
                     : const Center(child: CircularProgressIndicator()),
               )
             else
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                sliver: SliverList.list(
-                  children: [
-                    if (error != null && !async.isLoading) ...[
-                      _ErrorBanner(error: error, onRetry: refresh),
-                      const Gap(16),
+              SliverSafeArea(
+                top: false,
+                sliver: SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                  sliver: SliverList.list(
+                    children: [
+                      if (error != null && !async.isLoading) ...[
+                        _ErrorBanner(error: error, onRetry: refresh),
+                        const Gap(16),
+                      ],
+                      ...builder(context, statement),
                     ],
-                    ...builder(context, statement),
-                  ],
+                  ),
                 ),
               ),
           ],

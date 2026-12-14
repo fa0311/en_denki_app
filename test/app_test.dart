@@ -21,6 +21,8 @@ class _MockCache extends Mock implements StatementCache;
 
 class _MockSettingsStore extends Mock implements SettingsStore;
 
+const screenSize = Size(412, 915);
+
 void main() {
   late _MockClient client;
   late _MockCredentialStore credentialStore;
@@ -48,7 +50,7 @@ void main() {
   });
 
   Future<void> pumpApp(WidgetTester tester, {String latestVersion = '1.0.0'}) async {
-    await tester.binding.setSurfaceSize(const Size(412, 915));
+    await tester.binding.setSurfaceSize(screenSize);
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(
       ProviderScope(
@@ -145,6 +147,29 @@ void main() {
     expect(find.text('2026年10月分'), findsOneWidget);
     expect(find.text('政府の支援による値引き'), findsOneWidget);
     expect(find.text('-532 円'), findsOneWidget);
+  });
+
+  testWidgets('月の詳細は最下部までスクロールするとシステムバーに隠れない', (tester) async {
+    loggedIn();
+    // 下 48px がジェスチャーバー、左右 24px が切り欠きの端末。
+    tester.view
+      ..devicePixelRatio = 1
+      ..padding = const FakeViewPadding(left: 24, right: 24, bottom: 48);
+    addTearDown(tester.view.reset);
+    await pumpApp(tester);
+    await tester.tap(find.text('明細'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('11月'));
+    await tester.pumpAndSettle();
+
+    final list = find.descendant(of: find.byType(PageView), matching: find.byType(Scrollable)).last;
+    await tester.drag(list, const Offset(0, -3000));
+    await tester.pumpAndSettle();
+
+    final lastCard = tester.getRect(find.widgetWithText(Card, '前月との比較'));
+    expect(lastCard.bottom, lessThanOrEqualTo(screenSize.height - 48));
+    expect(lastCard.left, greaterThanOrEqualTo(24));
+    expect(lastCard.right, lessThanOrEqualTo(screenSize.width - 24));
   });
 
   testWidgets('取得に失敗したらエラーと再試行を出す', (tester) async {

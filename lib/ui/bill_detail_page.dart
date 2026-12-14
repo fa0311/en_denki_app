@@ -82,8 +82,11 @@ class _BillView extends StatelessWidget {
     final usage = bill.usageKwh;
     final unitPrice = bill.effectiveUnitPrice;
 
+    // padding を明示すると ListView が自動で入れるシステムバー分の余白が消えるため、足し合わせる。
+    final safeArea = MediaQuery.paddingOf(context);
+
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: EdgeInsets.fromLTRB(16 + safeArea.left, 8, 16 + safeArea.right, 24 + safeArea.bottom),
       children: [
         Card(
           color: scheme.primaryContainer,

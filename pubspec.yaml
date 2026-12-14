@@ -1,7 +1,7 @@
 name: en_denki
 description: enひかり電気のご利用明細ビューア (非公式)
 publish_to: none
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.14.3
